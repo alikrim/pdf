@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أدوات PDF</title>
+<meta name="theme-color" content="#c62828">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أدوات PDF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <button id="backBtn" class="icon-btn hidden" aria-label="رجوع">→</button>
+  <h1 id="title">أدوات PDF</h1>
+  <span class="spacer"></span>
+</header>
+
+<main>
+  <!-- الشاشة الرئيسية -->
+  <section id="home" class="screen">
+    <div class="cards">
+      <button class="card" data-tool="organize">
+        <span class="card-ic">⧉</span>
+        <span class="card-t">دمج وترتيب الصفحات</span>
+        <span class="card-d">اجمع ملفات PDF وصوراً، رتّب الصفحات، دوّرها أو احذفها، أو استخرج صفحات محددة</span>
+      </button>
+      <button class="card" data-tool="images">
+        <span class="card-ic">🖼</span>
+        <span class="card-t">صور إلى PDF</span>
+        <span class="card-d">اختر صوراً من الهاتف واجعلها ملف PDF واحداً</span>
+      </button>
+      <button class="card" data-tool="split">
+        <span class="card-ic">✂</span>
+        <span class="card-t">تقسيم PDF</span>
+        <span class="card-d">قسّم ملفاً إلى عدة ملفات حسب أرقام الصفحات أو كل صفحة ملف</span>
+      </button>
+    </div>
+    <p class="note">كل العمل يتم على جهازك، ولا يُرفع أي ملف إلى الإنترنت.</p>
+  </section>
+
+  <!-- شاشة الصفحات -->
+  <section id="organize" class="screen hidden">
+    <div id="emptyHint" class="empty">
+      <p>أضف ملفات PDF أو صوراً للبدء</p>
+      <button class="btn primary" id="addFirst">＋ إضافة ملفات</button>
+    </div>
+    <div id="pageInfo" class="info hidden"></div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <!-- شاشة التقسيم -->
+  <section id="split" class="screen hidden">
+    <div class="panel">
+      <button class="btn primary wide" id="splitPick">اختر ملف PDF</button>
+      <p id="splitInfo" class="info"></p>
+      <div id="splitOpts" class="hidden">
+        <label class="radio"><input type="radio" name="smode" value="ranges" checked> حسب نطاقات الصفحات</label>
+        <input id="ranges" class="text" placeholder="مثال: 1-3, 4-7, 8" inputmode="text">
+        <p class="hint">كل نطاق يصبح ملفاً مستقلاً، افصل بينها بفاصلة.</p>
+        <label class="radio"><input type="radio" name="smode" value="each"> كل صفحة في ملف</label>
+        <label class="radio"><input type="radio" name="smode" value="every"> كل <input id="everyN" class="num" type="number" min="1" value="2"> صفحات في ملف</label>
+        <button class="btn primary wide" id="splitGo">تقسيم</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- شريط الأدوات السفلي لشاشة الصفحات -->
+<footer id="tools" class="tools hidden">
+  <button class="tbtn" id="addMore"><b>＋</b><span>إضافة</span></button>
+  <button class="tbtn" id="selAll"><b>☑</b><span>تحديد الكل</span></button>
+  <button class="tbtn" id="rotSel"><b>⟳</b><span>تدوير المحدد</span></button>
+  <button class="tbtn" id="delSel"><b>🗑</b><span>حذف المحدد</span></button>
+  <button class="tbtn accent" id="saveBtn"><b>⬇</b><span>حفظ</span></button>
+</footer>
+
+<input type="file" id="pickAny" accept="application/pdf,.pdf,image/*" multiple hidden>
+<input type="file" id="pickImages" accept="image/*" multiple hidden>
+<input type="file" id="pickPdf" accept="application/pdf,.pdf" hidden>
+
+<!-- نافذة -->
+<div id="sheet" class="sheet hidden">
+  <div class="sheet-box">
+    <h2 id="sheetTitle"></h2>
+    <div id="sheetBody"></div>
+    <div id="sheetBtns" class="sheet-btns"></div>
+  </div>
+</div>
+
+<div id="busy" class="busy hidden"><div class="spinner"></div><p id="busyText">جارٍ العمل…</p></div>
+<div id="toast" class="toast hidden"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
