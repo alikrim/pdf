@@ -1,4 +1,4 @@
-const VERSION = 'pdf-v1';
+const VERSION = 'pdf-v2';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'lib/pdf-lib.esm.min.js', 'lib/pdf.min.mjs', 'lib/pdf.worker.min.mjs',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];

@@ -19,27 +19,24 @@
   <button id="backBtn" class="icon-btn hidden" aria-label="رجوع">→</button>
   <h1 id="title">أدوات PDF</h1>
   <span class="spacer"></span>
+  <span id="zoomBox" class="hidden">
+    <button class="icon-btn" id="zoomOut" aria-label="تصغير">−</button>
+    <button class="icon-btn" id="zoomIn" aria-label="تكبير">＋</button>
+  </span>
 </header>
+<div id="pageBadge" class="page-badge hidden"></div>
 
 <main>
   <!-- الشاشة الرئيسية -->
   <section id="home" class="screen">
     <div class="cards">
-      <button class="card" data-tool="organize">
-        <span class="card-ic">⧉</span>
-        <span class="card-t">دمج وترتيب الصفحات</span>
-        <span class="card-d">اجمع ملفات PDF وصوراً، رتّب الصفحات، دوّرها أو احذفها، أو استخرج صفحات محددة</span>
-      </button>
-      <button class="card" data-tool="images">
-        <span class="card-ic">🖼</span>
-        <span class="card-t">صور إلى PDF</span>
-        <span class="card-d">اختر صوراً من الهاتف واجعلها ملف PDF واحداً</span>
-      </button>
-      <button class="card" data-tool="split">
-        <span class="card-ic">✂</span>
-        <span class="card-t">تقسيم PDF</span>
-        <span class="card-d">قسّم ملفاً إلى عدة ملفات حسب أرقام الصفحات أو كل صفحة ملف</span>
-      </button>
+      <button class="card" data-tool="read"><span class="card-ic">📖</span><span class="card-t">قراءة ملف</span><span class="card-d">افتح أي ملف PDF واقرأه</span></button>
+      <button class="card" data-tool="merge"><span class="card-ic">🔗</span><span class="card-t">دمج ملفات</span><span class="card-d">اجمع عدة ملفات في ملف واحد</span></button>
+      <button class="card" data-tool="extract"><span class="card-ic">📑</span><span class="card-t">استخراج صفحات</span><span class="card-d">احفظ صفحات معيّنة في ملف جديد</span></button>
+      <button class="card" data-tool="split"><span class="card-ic">✂️</span><span class="card-t">تقسيم ملف</span><span class="card-d">قسّم الملف إلى أجزاء</span></button>
+      <button class="card" data-tool="reorder"><span class="card-ic">🔀</span><span class="card-t">ترتيب الصفحات</span><span class="card-d">رتّب، دوّر أو احذف صفحات</span></button>
+      <button class="card" data-tool="images"><span class="card-ic">🖼️</span><span class="card-t">صور إلى PDF</span><span class="card-d">حوّل صوراً إلى ملف PDF</span></button>
+      <button class="card" data-tool="compress"><span class="card-ic">🗜️</span><span class="card-t">ضغط الحجم</span><span class="card-d">صغّر حجم الملف</span></button>
     </div>
     <p class="note">كل العمل يتم على جهازك، ولا يُرفع أي ملف إلى الإنترنت.</p>
   </section>
@@ -52,6 +49,27 @@
     </div>
     <div id="pageInfo" class="info hidden"></div>
     <div id="grid" class="grid"></div>
+  </section>
+
+  <!-- شاشة القراءة -->
+  <section id="read" class="screen hidden">
+    <div id="readEmpty" class="empty"><p>اختر ملف PDF لقراءته</p><button class="btn primary" id="readPick">فتح ملف</button></div>
+    <div id="viewer" class="viewer"></div>
+  </section>
+
+  <!-- شاشة الضغط -->
+  <section id="compress" class="screen hidden">
+    <div class="panel">
+      <button class="btn primary wide" id="cmpPick">اختر ملف PDF</button>
+      <p id="cmpInfo" class="info"></p>
+      <div id="cmpOpts" class="hidden">
+        <label class="radio"><input type="radio" name="clevel" value="low"> ضغط خفيف (جودة عالية)</label>
+        <label class="radio"><input type="radio" name="clevel" value="mid" checked> ضغط متوسط (مُوصى به)</label>
+        <label class="radio"><input type="radio" name="clevel" value="high"> ضغط قوي (أصغر حجم)</label>
+        <p class="hint">يتم الضغط بتحويل الصفحات إلى صور، لذلك لن يمكن تحديد النص أو نسخه في الملف الناتج. الملف الأصلي لا يتغيّر.</p>
+        <button class="btn primary wide" id="cmpGo">ضغط</button>
+      </div>
+    </div>
   </section>
 
   <!-- شاشة التقسيم -->
@@ -83,6 +101,8 @@
 <input type="file" id="pickAny" accept="application/pdf,.pdf,image/*" multiple hidden>
 <input type="file" id="pickImages" accept="image/*" multiple hidden>
 <input type="file" id="pickPdf" accept="application/pdf,.pdf" hidden>
+<input type="file" id="pickPdfs" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="pickOne" accept="application/pdf,.pdf" hidden>
 
 <!-- نافذة -->
 <div id="sheet" class="sheet hidden">
