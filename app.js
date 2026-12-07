@@ -1,5 +1,7 @@
 import { PDFDocument, degrees } from './lib/pdf-lib.esm.min.js';
 import * as pdfjs from './lib/pdf.min.mjs';
+import { gate } from './lock.js';
+gate('أدوات PDF', '#b71c1c');
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('./lib/pdf.worker.min.mjs', import.meta.url).href;
 
 const $ = id => document.getElementById(id);

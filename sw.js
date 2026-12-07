@@ -1,5 +1,5 @@
-const VERSION = 'pdf-v2';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
+const VERSION = 'pdf-v3';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'lock.js', 'manifest.webmanifest',
   'lib/pdf-lib.esm.min.js', 'lib/pdf.min.mjs', 'lib/pdf.worker.min.mjs',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
